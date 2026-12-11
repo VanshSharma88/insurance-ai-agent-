@@ -71,8 +71,8 @@ def get_user_id(x_user_id: Optional[str]) -> str:
 def home():
     vector_chunks = 0
     try:
-        from vectorstore.retriever import client
-        collection = client.get_collection(name="insurance_policies")
+        from vectorstore.embeddings import get_chroma_client
+        collection = get_chroma_client().get_collection(name="insurance_policies")
         vector_chunks = collection.count()
     except Exception:
         vector_chunks = 0
