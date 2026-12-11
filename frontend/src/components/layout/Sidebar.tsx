@@ -134,13 +134,13 @@ function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
             </span>
           </div>
 
-          <div className="flex items-center justify-between text-slate-300 pt-2 border-t border-[#1E2E55]/60">
-            <span className="flex items-center gap-2 text-[#94A3B8]">
+          <div className="flex items-center justify-between gap-2 text-slate-300 pt-2 border-t border-[#1E2E55]/60">
+            <span className="flex items-center gap-2 text-[#94A3B8] min-w-0">
               <Database size={13} className="shrink-0" />
-              <span className="truncate">ChromaDB Store</span>
+              <span className="truncate">ChromaDB</span>
             </span>
             <span
-              className={`font-mono text-xs font-semibold ${
+              className={`font-mono text-xs font-semibold shrink-0 ${
                 online
                   ? vectorCount > 0
                     ? "text-emerald-400"

@@ -15,7 +15,7 @@ import StatsCard from "../components/dashboard/StatsCard";
 import PolicyCard from "../components/dashboard/PolicyCard";
 import EngineTelemetry from "../components/dashboard/EngineTelemetry";
 import RecentClaims from "../components/dashboard/RecentClaims";
-import { fetchDashboard } from "../services/api";
+import { fetchDashboard, API_BASE_URL } from "../services/api";
 import type { DashboardData } from "../types/dashboard";
 
 function Dashboard() {
@@ -111,7 +111,7 @@ function Dashboard() {
             <div>
               <p className="font-semibold text-sm">Adjudication API Connection Issue</p>
               <p className="text-rose-700 mt-0.5">
-                Unable to reach backend at http://127.0.0.1:8000. Verify the FastAPI service is running.
+                Unable to reach backend at <span className="font-mono">{API_BASE_URL}</span>. Verify the FastAPI service is running and CORS allows this origin.
               </p>
             </div>
           </div>

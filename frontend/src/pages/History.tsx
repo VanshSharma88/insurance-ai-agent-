@@ -18,7 +18,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { useUser } from "@clerk/clerk-react";
-import { fetchHistory } from "../services/api";
+import { fetchHistory, API_BASE_URL } from "../services/api";
 import type { ClaimHistoryRecord } from "../types/dashboard";
 
 function parseUtcDate(dateStr: string): Date {
@@ -208,7 +208,7 @@ function History() {
 
       {error && (
         <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-5 text-sm font-medium text-rose-800 flex items-center justify-between gap-4">
-          <span>Could not fetch claim history. Ensure backend server is reachable at port 8000.</span>
+          <span>Could not fetch claim history from {API_BASE_URL}. Ensure the backend server is reachable.</span>
           <button
             onClick={loadHistory}
             className="rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 cursor-pointer"

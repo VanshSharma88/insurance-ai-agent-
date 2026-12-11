@@ -11,7 +11,7 @@ import {
   Calendar,
 } from "lucide-react";
 
-import { fetchDashboard, uploadPolicyFile } from "../services/api";
+import { fetchDashboard, uploadPolicyFile, API_BASE_URL } from "../services/api";
 import { useBackendHealth } from "../context/backendHealthContext";
 import type { PolicyRecord } from "../types/dashboard";
 import UploadDropzone from "../components/upload/UploadDropzone";
@@ -111,7 +111,7 @@ function UploadPolicy() {
       const detail =
         errorObj.response?.data?.detail ||
         errorObj.message ||
-        "Upload failed. Please ensure the backend is running on port 8000.";
+        `Upload failed. Please ensure the backend at ${API_BASE_URL} is reachable.`;
       setErrorMessage(detail);
     } finally {
       setUploading(false);

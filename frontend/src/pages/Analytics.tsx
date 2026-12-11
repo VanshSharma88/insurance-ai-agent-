@@ -16,7 +16,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { useUser } from "@clerk/clerk-react";
-import { fetchDashboard, fetchHistory } from "../services/api";
+import { fetchDashboard, fetchHistory, API_BASE_URL } from "../services/api";
 import { useBackendHealth } from "../context/backendHealthContext";
 import type { DashboardData, ClaimHistoryRecord } from "../types/dashboard";
 
@@ -275,11 +275,11 @@ function Analytics() {
                 className={`h-2 w-2 rounded-full ${online ? "bg-emerald-500" : "bg-rose-500"}`}
               />
               <span className="text-sm sm:text-base font-bold text-[#111827]">
-                {online ? "FastAPI Connected" : "Port 8000 Unreachable"}
+                {online ? "FastAPI Connected" : "Backend Unreachable"}
               </span>
             </div>
-            <p className="text-xs text-[#64748B] mt-1.5">
-              http://127.0.0.1:8000 · REST + SQLite
+            <p className="text-xs text-[#64748B] mt-1.5 truncate" title={API_BASE_URL}>
+              {API_BASE_URL} · REST + SQLite
             </p>
           </div>
 

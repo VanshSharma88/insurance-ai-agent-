@@ -4,7 +4,7 @@ import { useUser } from "@clerk/clerk-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, AlertCircle, FileSearch } from "lucide-react";
 
-import { adjudicateClaim, fetchDashboard } from "../services/api";
+import { adjudicateClaim, fetchDashboard, API_BASE_URL } from "../services/api";
 import { useBackendHealth } from "../context/backendHealthContext";
 import type { ClaimResponse, PolicyRecord } from "../types/dashboard";
 import ClaimHero from "../components/claim/ClaimHero";
@@ -53,7 +53,7 @@ function ClaimPage() {
       const detail =
         errObj.response?.data?.detail ||
         errObj.message ||
-        "Failed to analyze claim. Please ensure backend is running on port 8000.";
+        `Failed to analyze claim. Please ensure backend at ${API_BASE_URL} is reachable.`;
       setErrorMessage(detail);
     } finally {
       setLoading(false);
